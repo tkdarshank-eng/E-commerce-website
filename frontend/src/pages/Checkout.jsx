@@ -20,28 +20,28 @@ const Checkout = () => {
     clearCart,
   } = useCart();
 
-  // Multi-step Checkout navigation
-  const [step, setStep] = useState(1); // 1 = Shipping, 2 = Payment & Place Order
+  
+  const [step, setStep] = useState(1); 
 
-  // Form states - Shipping
+  
   const [address, setAddress] = useState(shippingAddress.address || "");
   const [city, setCity] = useState(shippingAddress.city || "");
   const [postalCode, setPostalCode] = useState(shippingAddress.postalCode || "");
   const [country, setCountry] = useState(shippingAddress.country || "");
   const [shippingError, setShippingError] = useState("");
 
-  // Form states - Payment (Credit Card Mock)
+  
   const [selectedMethod, setSelectedMethod] = useState(paymentMethod || "Credit Card");
   const [cardNumber, setCardNumber] = useState("4111 2222 3333 4444");
   const [cardName, setCardName] = useState(user ? user.name.toUpperCase() : "JOHN DOE");
   const [cardExpiry, setCardExpiry] = useState("12/29");
   const [cardCvv, setCardCvv] = useState("321");
 
-  // Submission loaders
+  
   const [paymentLoading, setPaymentLoading] = useState(false);
   const [orderError, setOrderError] = useState("");
 
-  // Shipping Form Validator
+  
   const handleShippingSubmit = (e) => {
     e.preventDefault();
     if (!address || !city || !postalCode || !country) {
@@ -62,14 +62,14 @@ const Checkout = () => {
     });
   };
 
-  // Payment Form & Place Order Submission
+  
   const handlePlaceOrder = async (e) => {
     e.preventDefault();
     try {
       setPaymentLoading(true);
       setOrderError("");
 
-      // 1. Create order in our database
+      
       const orderBody = {
         orderItems: cartItems.map((item) => ({
           name: item.name,
@@ -101,13 +101,13 @@ const Checkout = () => {
         throw new Error(orderData.message || "Failed to create order");
       }
 
-      // 2. Initialize Razorpay SDK Overlay
+      
       const sdkLoaded = await loadRazorpayScript();
       if (!sdkLoaded) {
         throw new Error("Razorpay payment gateway failed to load. Please check your internet connection.");
       }
 
-      // 3. Request Razorpay order credentials from backend
+      
       const gatewayResponse = await fetch("/api/payments/order", {
         method: "POST",
         headers: {
@@ -123,7 +123,7 @@ const Checkout = () => {
         throw new Error(gatewayData.message || "Failed to initialize payment session");
       }
 
-      // 4. Fire Razorpay transaction overlay dialog
+      
       const options = {
         key: gatewayData.key,
         amount: gatewayData.amount,
@@ -135,7 +135,7 @@ const Checkout = () => {
           try {
             setPaymentLoading(true);
             
-            // Send payment details to backend to verify signature and mark paid
+            
             const verifyResponse = await fetch("/api/payments/verify", {
               method: "POST",
               headers: {
@@ -180,7 +180,7 @@ const Checkout = () => {
       });
       rzp.open();
       
-      // Keep loading spinner active until Razorpay opens/closes
+      
       setPaymentLoading(false);
     } catch (err) {
       setOrderError(err.message);
@@ -200,7 +200,7 @@ const Checkout = () => {
 
   return (
     <div className="checkout-page">
-      {/* Checkout step stepper navigation */}
+      {}
       <ul className="checkout-steps">
         <li className={`step-node ${step >= 1 ? "active" : ""}`} onClick={() => step > 1 && setStep(1)}>
           <span className="step-num">1</span>
@@ -212,7 +212,7 @@ const Checkout = () => {
         </li>
       </ul>
 
-      {/* STEP 1: Shipping details form */}
+      {}
       {step === 1 && (
         <div className="auth-wrapper" style={{ padding: "0" }}>
           <form onSubmit={handleShippingSubmit} className="auth-card" style={{ maxWidth: "550px" }}>
@@ -279,7 +279,7 @@ const Checkout = () => {
         </div>
       )}
 
-      {/* STEP 2: Payment options, review, and order placement */}
+      {}
       {step === 2 && (
         <div className="cart-wrapper">
           <div className="cart-items-card" style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
@@ -304,7 +304,7 @@ const Checkout = () => {
 
             {selectedMethod === "Credit Card" ? (
               <div>
-                {/* Visual Premium Credit Card */}
+                {}
                 <div className="payment-card-visual">
                   <div className="card-logo">VISA</div>
                   <div className="card-number">{cardNumber || "•••• •••• •••• ••••"}</div>
@@ -320,7 +320,7 @@ const Checkout = () => {
                   </div>
                 </div>
 
-                {/* Form fields that update card visually */}
+                {}
                 <div className="form-card-auth">
                   <div className="form-group">
                     <label htmlFor="card-name-input">Cardholder Name</label>
@@ -383,7 +383,7 @@ const Checkout = () => {
                   backgroundColor: "rgba(170, 59, 255, 0.02)",
                 }}
               >
-                {/* Premium Simulated Google Pay Button */}
+                {}
                 <div
                   style={{
                     backgroundColor: "#000",
@@ -424,7 +424,7 @@ const Checkout = () => {
             </div>
           </div>
 
-          {/* Checkout Totals Summary Card */}
+          {}
           <div className="cart-summary-card">
             <h2 className="summary-title">Verify & Place Order</h2>
 

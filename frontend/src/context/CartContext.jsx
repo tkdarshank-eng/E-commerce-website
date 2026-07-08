@@ -69,7 +69,7 @@ export const CartProvider = ({ children }) => {
     localStorage.removeItem("cartItems");
   };
 
-  // Calculations
+  
   const itemsPrice = Number(
     cartItems.reduce((acc, item) => acc + item.price * item.qty, 0).toFixed(2)
   );

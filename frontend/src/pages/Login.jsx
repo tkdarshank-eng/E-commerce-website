@@ -13,7 +13,7 @@ const Login = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Parse redirect query param
+  
   const queryParams = new URLSearchParams(location.search);
   const redirect = queryParams.get("redirect") || "";
 
@@ -34,7 +34,7 @@ const Login = () => {
       setLoading(true);
       setError("");
       await login(email, password);
-      // navigation will occur via useEffect
+      
     } catch (err) {
       setError(err.message || "Invalid credentials");
       setLoading(false);

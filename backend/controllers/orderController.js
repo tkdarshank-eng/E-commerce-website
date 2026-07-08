@@ -1,8 +1,8 @@
 const Order = require("../models/order");
 
-// @desc    Create new order
-// @route   POST /api/orders
-// @access  Private
+
+
+
 const addOrderItems = async (req, res) => {
   try {
     const {
@@ -37,9 +37,9 @@ const addOrderItems = async (req, res) => {
   }
 };
 
-// @desc    Get order by ID
-// @route   GET /api/orders/:id
-// @access  Private
+
+
+
 const getOrderById = async (req, res) => {
   try {
     const order = await Order.findById(req.params.id).populate(
@@ -48,7 +48,7 @@ const getOrderById = async (req, res) => {
     );
 
     if (order) {
-      // Check if user is order owner or admin
+      
       if (
         order.user._id.toString() !== req.user._id.toString() &&
         !req.user.isAdmin
@@ -64,9 +64,9 @@ const getOrderById = async (req, res) => {
   }
 };
 
-// @desc    Update order to paid
-// @route   PUT /api/orders/:id/pay
-// @access  Private
+
+
+
 const updateOrderToPaid = async (req, res) => {
   try {
     const order = await Order.findById(req.params.id);
@@ -92,9 +92,9 @@ const updateOrderToPaid = async (req, res) => {
   }
 };
 
-// @desc    Update order tracking status
-// @route   PUT /api/orders/:id/status
-// @access  Private/Admin
+
+
+
 const updateOrderStatus = async (req, res) => {
   try {
     const order = await Order.findById(req.params.id);
@@ -118,9 +118,9 @@ const updateOrderStatus = async (req, res) => {
   }
 };
 
-// @desc    Get logged in user orders
-// @route   GET /api/orders/myorders
-// @access  Private
+
+
+
 const getMyOrders = async (req, res) => {
   try {
     const orders = await Order.find({ user: req.user._id }).sort({ createdAt: -1 });
@@ -130,9 +130,9 @@ const getMyOrders = async (req, res) => {
   }
 };
 
-// @desc    Get all orders
-// @route   GET /api/orders
-// @access  Private/Admin
+
+
+
 const getOrders = async (req, res) => {
   try {
     const orders = await Order.find({}).populate("user", "id name").sort({ createdAt: -1 });

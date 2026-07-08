@@ -15,7 +15,7 @@ export const WishlistProvider = ({ children }) => {
   const addToWishlist = (product) => {
     setWishlistItems((prevItems) => {
       const exists = prevItems.find((x) => x._id === product._id);
-      if (exists) return prevItems; // already in wishlist
+      if (exists) return prevItems; 
 
       const newItems = [...prevItems, product];
       localStorage.setItem("wishlistItems", JSON.stringify(newItems));

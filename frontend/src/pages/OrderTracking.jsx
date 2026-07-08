@@ -58,11 +58,11 @@ const OrderTracking = () => {
     );
   }
 
-  // Calculate timeline stepper properties
+  
   const statusSteps = ["Pending", "Paid", "Processing", "Shipped", "Delivered"];
   const currentStatusIndex = statusSteps.indexOf(order.status);
   
-  // Calculate percentage width of the stepper line
+  
   let progressPercentage = 0;
   if (order.status === "Paid") progressPercentage = 25;
   else if (order.status === "Processing") progressPercentage = 50;
@@ -89,12 +89,12 @@ const OrderTracking = () => {
         </Link>
       </div>
 
-      {/* Stepper Timeline Progress Bar */}
+      {}
       <div className="cart-items-card" style={{ padding: "40px 24px", marginBottom: "32px" }}>
         <h2 style={{ textAlign: "center", marginBottom: "24px" }}>Shipment Progress</h2>
         
         <div className="tracking-stepper">
-          {/* Stepper Line Background */}
+          {}
           <div
             className="stepper-progress"
             style={{ width: `${progressPercentage}%` }}
@@ -119,7 +119,7 @@ const OrderTracking = () => {
         </div>
       </div>
 
-      {/* Grid split showing items and addresses */}
+      {}
       <div className="cart-wrapper">
         <div className="cart-items-card">
           <h2 style={{ marginBottom: "20px" }}>Ordered Items</h2>

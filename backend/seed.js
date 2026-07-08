@@ -9,23 +9,23 @@ const Order = require("./models/order");
 
 dotenv.config();
 
-// Fix DNS issues for Atlas
+
 dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 const seedData = async () => {
   try {
-    // Connect to database
+    
     await mongoose.connect(process.env.MONGO_URI);
     console.log("✅ MongoDB Connected for Seeding");
 
-    // Clear existing collections
+    
     await Order.deleteMany();
     await Product.deleteMany();
     await User.deleteMany();
     console.log("🧹 Cleared existing database collections");
 
-    // Create default users (hash passwords manually or via pre-save hook)
-    // To ensure the pre-save hook runs, we use .create()
+    
+    
     const passwordHash = "password123";
 
     const adminUser = await User.create({
@@ -44,7 +44,7 @@ const seedData = async () => {
 
     console.log("👤 Created Admin and Customer accounts");
 
-    // Sample Products
+    
     const products = [
       {
         name: "NeoBuds Pro Wireless Earbuds",
@@ -158,7 +158,7 @@ const seedData = async () => {
       },
     ];
 
-    // Assign the admin user ID to all products
+    
     const sampleProducts = products.map((p) => {
       return { ...p, user: adminUser._id };
     });

@@ -5,15 +5,15 @@ import { Link } from "react-router-dom";
 
 const AdminDashboard = () => {
   const { user } = useAuth();
-  const [activeTab, setActiveTab] = useState("analytics"); // analytics, products, orders, users
+  const [activeTab, setActiveTab] = useState("analytics"); 
 
-  // Products manager states
+  
   const [products, setProducts] = useState([]);
   const [productsLoading, setProductsLoading] = useState(true);
   const [productsError, setProductsError] = useState("");
   const [editingProduct, setEditingProduct] = useState(null);
 
-  // Editing form states
+  
   const [editName, setEditName] = useState("");
   const [editPrice, setEditPrice] = useState("");
   const [editCategory, setEditCategory] = useState("");
@@ -25,12 +25,12 @@ const AdminDashboard = () => {
   const [editError, setEditError] = useState("");
   const [uploading, setUploading] = useState(false);
 
-  // Orders monitor states
+  
   const [orders, setOrders] = useState([]);
   const [ordersLoading, setOrdersLoading] = useState(true);
   const [ordersError, setOrdersError] = useState("");
 
-  // Users manager states
+  
   const [users, setUsers] = useState([]);
   const [usersLoading, setUsersLoading] = useState(true);
   const [usersError, setUsersError] = useState("");
@@ -156,7 +156,7 @@ const AdminDashboard = () => {
     }
   }, [user]);
 
-  // Products actions
+  
   const handleCreateProduct = async () => {
     try {
       const response = await fetch("/api/products", {
@@ -257,7 +257,7 @@ const AdminDashboard = () => {
     }
   };
 
-  // Orders status action
+  
   const handleStatusChange = async (orderId, newStatus) => {
     try {
       const response = await fetch(`/api/orders/${orderId}/status`, {
@@ -294,7 +294,7 @@ const AdminDashboard = () => {
     <div className="admin-dashboard-page">
       <h1 style={{ marginBottom: "24px" }}>Admin Portal</h1>
 
-      {/* Tabs */}
+      {}
       <div className="dashboard-tabs">
         <button
           className={`tab-btn ${activeTab === "analytics" ? "active" : ""}`}
@@ -322,7 +322,7 @@ const AdminDashboard = () => {
         </button>
       </div>
 
-      {/* ANALYTICS TAB */}
+      {}
       {activeTab === "analytics" && (
         <div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "24px", marginBottom: "40px" }}>
@@ -399,10 +399,10 @@ const AdminDashboard = () => {
         </div>
       )}
 
-      {/* PRODUCTS TAB */}
+      {}
       {activeTab === "products" && (
         <div className="cart-wrapper" style={{ gridTemplateColumns: editingProduct ? "2fr 1fr" : "1fr" }}>
-          {/* Products List Table */}
+          {}
           <div className="cart-items-card">
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
               <h2>Products List</h2>
@@ -470,7 +470,7 @@ const AdminDashboard = () => {
             )}
           </div>
 
-          {/* Inline Edit Form Sidebar */}
+          {}
           {editingProduct && (
             <div className="cart-summary-card" style={{ width: "100%", height: "fit-content" }}>
               <h2 style={{ marginBottom: "20px" }}>Edit Product</h2>
@@ -598,7 +598,7 @@ const AdminDashboard = () => {
         </div>
       )}
 
-      {/* ORDERS TAB */}
+      {}
       {activeTab === "orders" && (
         <div className="cart-items-card">
           <h2>Customer Orders</h2>
@@ -675,7 +675,7 @@ const AdminDashboard = () => {
         </div>
       )}
 
-      {/* USERS TAB */}
+      {}
       {activeTab === "users" && (
         <div className="cart-items-card">
           <h2>Accounts Registry</h2>

@@ -1,8 +1,8 @@
 const Product = require("../models/product");
 
-// @desc    Fetch all products
-// @route   GET /api/products
-// @access  Public
+
+
+
 const getProducts = async (req, res) => {
   try {
     const keyword = req.query.keyword
@@ -23,9 +23,9 @@ const getProducts = async (req, res) => {
   }
 };
 
-// @desc    Fetch single product by ID
-// @route   GET /api/products/:id
-// @access  Public
+
+
+
 const getProductById = async (req, res) => {
   try {
     const product = await Product.findById(req.params.id);
@@ -40,9 +40,9 @@ const getProductById = async (req, res) => {
   }
 };
 
-// @desc    Delete a product
-// @route   DELETE /api/products/:id
-// @access  Private/Admin
+
+
+
 const deleteProduct = async (req, res) => {
   try {
     const product = await Product.findById(req.params.id);
@@ -58,9 +58,9 @@ const deleteProduct = async (req, res) => {
   }
 };
 
-// @desc    Create a product
-// @route   POST /api/products
-// @access  Private/Admin
+
+
+
 const createProduct = async (req, res) => {
   try {
     const product = new Product({
@@ -82,9 +82,9 @@ const createProduct = async (req, res) => {
   }
 };
 
-// @desc    Update a product
-// @route   PUT /api/products/:id
-// @access  Private/Admin
+
+
+
 const updateProduct = async (req, res) => {
   try {
     const { name, price, description, image, brand, category, countInStock } =
@@ -112,9 +112,9 @@ const updateProduct = async (req, res) => {
   }
 };
 
-// @desc    Create new review
-// @route   POST /api/products/:id/reviews
-// @access  Private
+
+
+
 const createProductReview = async (req, res) => {
   try {
     const { rating, comment } = req.body;

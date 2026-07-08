@@ -44,7 +44,7 @@ const ProductCard = ({ product }) => {
       <div className="product-img-wrapper">
         <img src={product.image} alt={product.name} className="product-img" />
         
-        {/* Heart Wishlist Toggle Button */}
+        {}
         <button
           onClick={handleWishlistToggle}
           style={{

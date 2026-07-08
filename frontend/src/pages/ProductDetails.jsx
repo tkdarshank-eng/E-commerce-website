@@ -16,7 +16,7 @@ const ProductDetails = () => {
   const [error, setError] = useState("");
   const [qty, setQty] = useState(1);
 
-  // Review states
+  
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState("");
   const [reviewLoading, setReviewLoading] = useState(false);
@@ -89,7 +89,7 @@ const ProductDetails = () => {
       setComment("");
       setRating(5);
       
-      // Reload product details to show new review
+      
       fetchProductDetails();
     } catch (err) {
       setReviewError(err.message);
@@ -188,7 +188,7 @@ const ProductDetails = () => {
         </div>
       </div>
 
-      {/* Reviews and Ratings Section */}
+      {}
       <div className="reviews-section">
         <div className="review-list">
           <h2>Customer Reviews</h2>

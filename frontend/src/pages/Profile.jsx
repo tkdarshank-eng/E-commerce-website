@@ -6,7 +6,7 @@ import { User, ClipboardList, Check, X, ShieldAlert } from "lucide-react";
 const Profile = () => {
   const { user, updateProfile } = useAuth();
   
-  // Profile update form states
+  
   const [name, setName] = useState(user ? user.name : "");
   const [email, setEmail] = useState(user ? user.email : "");
   const [password, setPassword] = useState("");
@@ -15,7 +15,7 @@ const Profile = () => {
   const [updateSuccess, setUpdateSuccess] = useState("");
   const [updateLoading, setUpdateLoading] = useState(false);
 
-  // Orders list states
+  
   const [orders, setOrders] = useState([]);
   const [ordersLoading, setOrdersLoading] = useState(true);
   const [ordersError, setOrdersError] = useState("");
@@ -88,7 +88,7 @@ const Profile = () => {
       <h1 style={{ marginBottom: "32px" }}>My Account</h1>
 
       <div className="cart-wrapper" style={{ gridTemplateColumns: "1fr 2fr" }}>
-        {/* Profile Details Update Form */}
+        {}
         <div className="cart-summary-card" style={{ width: "100%" }}>
           <h2 style={{ marginBottom: "20px", display: "flex", alignItems: "center", gap: "10px" }}>
             <User size={22} style={{ color: "var(--primary)" }} /> User Profile
@@ -150,7 +150,7 @@ const Profile = () => {
           </form>
         </div>
 
-        {/* Order History Listing */}
+        {}
         <div className="cart-items-card">
           <h2 style={{ marginBottom: "20px", display: "flex", alignItems: "center", gap: "10px" }}>
             <ClipboardList size={22} style={{ color: "var(--primary)" }} /> Order History

@@ -50,7 +50,7 @@ const Home = ({ searchKeyword }) => {
     setSortBy(e.target.value);
   };
 
-  // Sort products locally
+  
   const sortedProducts = [...products].sort((a, b) => {
     if (sortBy === "price-low") {
       return a.price - b.price;
@@ -59,13 +59,13 @@ const Home = ({ searchKeyword }) => {
     } else if (sortBy === "rating") {
       return b.rating - a.rating;
     }
-    // Recommended (default order)
+    
     return 0;
   });
 
   return (
     <div className="home-container">
-      {/* Premium Hero Banner */}
+      {}
       <div className="hero-banner">
         <div className="hero-content">
           <h1 className="hero-title">
@@ -97,7 +97,7 @@ const Home = ({ searchKeyword }) => {
         </div>
       </div>
 
-      {/* Category filters & Sorting controls */}
+      {}
       <div className="category-container">
         <div className="category-list">
           {categories.map((cat) => (
@@ -119,7 +119,7 @@ const Home = ({ searchKeyword }) => {
         </select>
       </div>
 
-      {/* Product Grid / Error / Loading States */}
+      {}
       {loading ? (
         <div className="loading-spinner-container">
           <div className="spinner"></div>

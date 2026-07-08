@@ -1,9 +1,9 @@
 const User = require("../models/user");
 const generateToken = require("../utils/generateToken");
 
-// @desc    Register a new user
-// @route   POST /api/users/register
-// @access  Public
+
+
+
 const registerUser = async (req, res) => {
   try {
     const { name, email, password } = req.body;
@@ -36,9 +36,9 @@ const registerUser = async (req, res) => {
   }
 };
 
-// @desc    Auth user & get token
-// @route   POST /api/users/login
-// @access  Public
+
+
+
 const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -61,9 +61,9 @@ const loginUser = async (req, res) => {
   }
 };
 
-// @desc    Get user profile
-// @route   GET /api/users/profile
-// @access  Private
+
+
+
 const getUserProfile = async (req, res) => {
   try {
     const user = await User.findById(req.user._id);
@@ -83,9 +83,9 @@ const getUserProfile = async (req, res) => {
   }
 };
 
-// @desc    Update user profile
-// @route   PUT /api/users/profile
-// @access  Private
+
+
+
 const updateUserProfile = async (req, res) => {
   try {
     const user = await User.findById(req.user._id);
@@ -114,9 +114,9 @@ const updateUserProfile = async (req, res) => {
   }
 };
 
-// @desc    Get all users
-// @route   GET /api/users
-// @access  Private/Admin
+
+
+
 const getUsers = async (req, res) => {
   try {
     const users = await User.find({});
@@ -126,9 +126,9 @@ const getUsers = async (req, res) => {
   }
 };
 
-// @desc    Delete user
-// @route   DELETE /api/users/:id
-// @access  Private/Admin
+
+
+
 const deleteUser = async (req, res) => {
   try {
     const user = await User.findById(req.params.id);
